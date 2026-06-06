@@ -1,0 +1,57 @@
+import { useState } from 'react';
+import NovaCursor from './components/NovaCursor';
+import JellyfishBackground from './JellyfishBackground';
+
+const TABS = ['Dashboard', 'Leads', 'Skip Trace', 'Email', 'Contracts', 'County', 'Support'];
+
+export default function App() {
+  const [active, setActive] = useState('Dashboard');
+  return (
+    <div style={{ width: '100vw', height: '100vh', overflow: 'hidden' }}>
+      <NovaCursor />
+      <JellyfishBackground />
+      <div style={{
+        position: 'fixed', left: 32, top: '50%',
+        transform: 'translateY(-50%)',
+        display: 'flex', flexDirection: 'column', gap: 28,
+        zIndex: 10,
+      }}>
+        {TABS.map(tab => (
+          <button
+            key={tab}
+            onClick={() => setActive(tab)}
+            style={{
+              background: 'none', border: 'none', padding: 0,
+              cursor: 'pointer', textAlign: 'left',
+              fontFamily: 'system-ui, sans-serif',
+              fontWeight: 700, fontSize: 13,
+              letterSpacing: '1.5px', textTransform: 'uppercase',
+              color: active === tab ? '#000000' : 'rgba(0,0,0,0.3)',
+              borderBottom: active === tab ? '2px solid #000' : '2px solid transparent',
+              paddingBottom: 2,
+              transition: 'color 0.2s',
+            }}
+            onMouseEnter={e => { if (active !== tab) e.currentTarget.style.color = 'rgba(0,0,0,0.6)'; }}
+            onMouseLeave={e => { if (active !== tab) e.currentTarget.style.color = 'rgba(0,0,0,0.3)'; }}
+          >
+            {tab}
+          </button>
+        ))}
+      </div>
+      {active !== 'Dashboard' && (
+        <div style={{
+          position: 'fixed', top: '50%', left: '50%',
+          transform: 'translate(-50%, -50%)',
+          zIndex: 10,
+          fontFamily: 'system-ui, sans-serif',
+          fontWeight: 700, fontSize: 13,
+          letterSpacing: '2px', textTransform: 'uppercase',
+          color: '#000000',
+          pointerEvents: 'none',
+        }}>
+          {active}
+        </div>
+      )}
+    </div>
+  );
+}
